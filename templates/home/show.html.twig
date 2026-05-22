@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ produit.title }} — MyShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #4f6ef7;
+            --text: #0f1117;
+            --muted: #6b7280;
+            --bg: #f4f5f8;
+            --card: #ffffff;
+            --border: rgba(0,0,0,0.07);
+            --font: 'DM Sans', sans-serif;
+            --radius: 12px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font); background: var(--bg); color: var(--text); }
+
+        nav {
+            background: #0f1117;
+            padding: 0 40px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-logo-icon {
+            width: 32px; height: 32px; background: var(--accent);
+            border-radius: 8px; display: flex; align-items: center;
+            justify-content: center; color: white; font-size: 16px;
+        }
+        .nav-logo-text { font-size: 16px; font-weight: 600; color: white; }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .btn-back {
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 8px; padding: 7px 16px;
+            font-size: 13px; font-weight: 500;
+            font-family: var(--font); text-decoration: none;
+            display: inline-flex; align-items: center; gap: 6px;
+            transition: background 0.18s;
+        }
+        .btn-back:hover { background: rgba(255,255,255,0.12); color: white; }
+
+        .page { max-width: 1000px; margin: 48px auto; padding: 0 24px; }
+
+        .breadcrumb {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 13px; color: var(--muted); margin-bottom: 28px;
+        }
+        .breadcrumb a { color: var(--muted); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--text); }
+
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        /* IMAGE COLUMN */
+        .image-column { display: flex; flex-direction: column; gap: 12px; }
+
+        .product-image-wrapper {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-image-wrapper img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: opacity 0.2s ease;
+        }
+        .product-image-placeholder {
+            font-size: 64px; color: #d1d5db;
+            display: flex; flex-direction: column;
+            align-items: center; gap: 12px;
+        }
+        .product-image-placeholder p { font-size: 14px; color: var(--muted); }
+
+        /* THUMBNAILS */
+        .thumbnails {
+            display: flex; gap: 8px; flex-wrap: wrap;
+        }
+        .thumbnail {
+            width: 64px; height: 64px;
+            border-radius: 8px; overflow: hidden;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.18s, transform 0.18s;
+            flex-shrink: 0;
+        }
+        .thumbnail:hover { transform: scale(1.05); }
+        .thumbnail.active { border-color: var(--accent); }
+        .thumbnail img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        /* DETAILS */
+        .product-details {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+        }
+        .product-category {
+            font-size: 12px; font-weight: 500;
+            text-transform: uppercase; letter-spacing: 0.6px;
+            color: var(--accent); margin-bottom: 8px;
+        }
+        .product-title {
+            font-size: 26px; font-weight: 600;
+            letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.3;
+        }
+        .product-price {
+            font-size: 32px; font-weight: 600;
+            color: var(--text); margin-bottom: 16px;
+        }
+        .product-price span { font-size: 16px; color: var(--muted); font-weight: 400; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            font-size: 12px; font-weight: 500;
+            padding: 4px 10px; border-radius: 20px; margin-bottom: 20px;
+        }
+        .badge-success { background: #dcfce7; color: #15803d; }
+        .badge-warning { background: #fef3c7; color: #b45309; }
+        .badge-danger  { background: #fee2e2; color: #b91c1c; }
+        .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+        .detail-label {
+            font-size: 11px; font-weight: 500;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            color: var(--muted); margin-bottom: 6px;
+        }
+        .detail-value { font-size: 14px; color: var(--text); line-height: 1.7; }
+        .detail-row { margin-bottom: 16px; }
+        .product-code {
+            font-family: monospace; font-size: 13px;
+            background: var(--bg); padding: 6px 10px;
+            border-radius: 6px; border: 1px solid var(--border);
+            display: inline-block;
+        }
+
+        /* RELATED */
+        .related { margin-top: 56px; }
+        .related-title { font-size: 18px; font-weight: 600; letter-spacing: -0.4px; margin-bottom: 20px; }
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .related-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); overflow: hidden;
+            text-decoration: none; color: inherit;
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+        .related-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+        .related-card img { width: 100%; height: 140px; object-fit: cover; }
+        .related-card-placeholder {
+            width: 100%; height: 140px; background: var(--bg);
+            display: flex; align-items: center; justify-content: center;
+            color: #d1d5db; font-size: 28px;
+        }
+        .related-card-body { padding: 12px 14px; }
+        .related-card-title {
+            font-size: 13px; font-weight: 500;
+            white-space: nowrap; overflow: hidden;
+            text-overflow: ellipsis; margin-bottom: 4px;
+        }
+        .related-card-price { font-size: 14px; font-weight: 600; }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 9999; align-items: center;
+            justify-content: center; cursor: pointer;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 90vw; max-height: 90vh;
+            object-fit: contain; border-radius: 8px;
+            cursor: default;
+        }
+        .lightbox-close {
+            position: fixed; top: 20px; right: 24px;
+            background: rgba(255,255,255,0.1); border: none;
+            color: white; font-size: 24px;
+            width: 40px; height: 40px; border-radius: 50%;
+            cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+        }
+
+        footer {
+            background: #0f1117;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding: 24px 40px; text-align: center;
+            color: rgba(255,255,255,0.3); font-size: 13px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .product-layout { grid-template-columns: 1fr; }
+            nav { padding: 0 16px; }
+            .page { margin: 24px auto; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a class="nav-logo" href="/">
+        <div class="nav-logo-icon"><i class="bi bi-bag-heart-fill"></i></div>
+        <span class="nav-logo-text">MyShop</span>
+    </a>
+    <div class="nav-actions">
+        <a href="/" class="btn-back"><i class="bi bi-arrow-left"></i> Back to Shop</a>
+        {% if app.user %}
+            <a href="{{ path('app_produit_index') }}" class="btn-back"><i class="bi bi-grid"></i> Dashboard</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="page">
+
+    <div class="breadcrumb">
+        <a href="/"><i class="bi bi-house" style="font-size:13px;"></i></a>
+        <i class="bi bi-chevron-right" style="font-size:10px;"></i>
+        {% if produit.category %}
+            <a href="/">{{ produit.category }}</a>
+            <i class="bi bi-chevron-right" style="font-size:10px;"></i>
+        {% endif %}
+        <span style="color:var(--text);">{{ produit.title }}</span>
+    </div>
+
+    <div class="product-layout">
+
+        {# IMAGE COLUMN with thumbnails #}
+        <div class="image-column">
+
+            {# Main image #}
+            <div class="product-image-wrapper">
+                {% if produit.image %}
+                    <img id="main-image"
+                         src="/uploads/images/{{ produit.image }}"
+                         alt="{{ produit.title }}">
+                {% else %}
+                    <div class="product-image-placeholder">
+                        <i class="bi bi-image"></i>
+                        <p>No image available</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            {# Thumbnails — main image + gallery #}
+            {% if produit.image or produit.images|length > 0 %}
+                <div class="thumbnails">
+
+                    {# Main image thumbnail #}
+                    {% if produit.image %}
+                        <div class="thumbnail active" id="thumb-main"
+                             onclick="switchImage('/uploads/images/{{ produit.image }}', this)">
+                            <img src="/uploads/images/{{ produit.image }}" alt="Main">
+                        </div>
+                    {% endif %}
+
+                    {# Gallery thumbnails #}
+                    {% for image in produit.images %}
+                        <div class="thumbnail"
+                             onclick="switchImage('/uploads/images/{{ image.filename }}', this)">
+                            <img src="/uploads/images/{{ image.filename }}" alt="Gallery {{ loop.index }}">
+                        </div>
+                    {% endfor %}
+
+                </div>
+            {% endif %}
+
+        </div>
+
+        {# DETAILS #}
+        <div class="product-details">
+
+            {% if produit.category %}
+                <p class="product-category">{{ produit.category }}</p>
+            {% endif %}
+
+            <h1 class="product-title">{{ produit.title }}</h1>
+
+            <div class="product-price">{{ produit.price }} <span>€</span></div>
+
+            {% if produit.stock == 0 %}
+                <span class="badge badge-danger"><i class="bi bi-x-circle"></i> Out of stock</span>
+            {% elseif produit.stock <= 5 %}
+                <span class="badge badge-warning"><i class="bi bi-exclamation-circle"></i> Only {{ produit.stock }} left</span>
+            {% else %}
+                <span class="badge badge-success"><i class="bi bi-check-circle"></i> In stock — {{ produit.stock }} available</span>
+            {% endif %}
+
+            <hr class="divider">
+
+            <div class="detail-row">
+                <p class="detail-label">Description</p>
+                <p class="detail-value">{{ produit.descreption }}</p>
+            </div>
+
+            {% if produit.productcode %}
+                <div class="detail-row">
+                    <p class="detail-label">Product Code</p>
+                    <span class="product-code">{{ produit.productcode }}</span>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    {# Related products #}
+    {% if produit.category and produit.category.produits|length > 1 %}
+        <div class="related">
+            <h2 class="related-title">More from {{ produit.category }}</h2>
+            <div class="related-grid">
+                {% for related in produit.category.produits %}
+                    {% if related.id != produit.id %}
+                        <a href="{{ path('app_shop_show', {'id': related.id}) }}" class="related-card">
+                            {% if related.image %}
+                                <img src="/uploads/images/{{ related.image }}" alt="{{ related.title }}">
+                            {% else %}
+                                <div class="related-card-placeholder"><i class="bi bi-image"></i></div>
+                            {% endif %}
+                            <div class="related-card-body">
+                                <p class="related-card-title">{{ related.title }}</p>
+                                <p class="related-card-price">{{ related.price }} €</p>
+                            </div>
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+
+{# LIGHTBOX #}
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <img id="lightbox-img" src="" alt="Full view" onclick="event.stopPropagation()">
+</div>
+
+<footer>© 2026 MyShop — All rights reserved</footer>
+
+<script>
+    // Switch main image on thumbnail click
+    function switchImage(src, thumbEl) {
+        const mainImg = document.getElementById('main-image');
+        if (mainImg) {
+            mainImg.style.opacity = '0';
+            setTimeout(() => {
+                mainImg.src = src;
+                mainImg.style.opacity = '1';
+            }, 150);
+        }
+        document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+        thumbEl.classList.add('active');
+    }
+
+    // Open lightbox on main image click
+    const mainImg = document.getElementById('main-image');
+    if (mainImg) {
+        mainImg.style.cursor = 'zoom-in';
+        mainImg.addEventListener('click', function() {
+            document.getElementById('lightbox-img').src = this.src;
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeLightbox();
+    });
+</script>
+
+</body>
+</html>

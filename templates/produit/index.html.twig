@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Products — MyShop{% endblock %}
+
+{% block breadcrumb %}
+    <span class="current">Products</span>
+{% endblock %}
+
+{% block body %}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Products</h1>
+        <p class="page-subtitle">Manage your product catalogue</p>
+    </div>
+    <a class="btn-primary-dash" href="{{ path('app_produit_new') }}">
+        <i class="bi bi-plus"></i> New Product
+    </a>
+</div>
+
+<div class="dash-card">
+    <table class="dash-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Price</th>
+                <th>Code</th>
+                <th>Description</th>
+                <th>Stock</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for produit in produits %}
+            <tr>
+                <td style="color:var(--text-muted); font-family:var(--font-mono); font-size:12px;">#{{ produit.id }}</td>
+                <td style="font-weight:500;">{{ produit.title }}</td>
+                <td>{{ produit.price }} €</td>
+                <td style="font-family:var(--font-mono); font-size:12px;">{{ produit.productcode }}</td>
+                <td style="color:var(--text-muted); max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ produit.descreption }}</td>
+                <td>
+                    {% if produit.stock == 0 %}
+                        <span class="badge-dash badge-danger">Out of stock</span>
+                    {% elseif produit.stock <= 5 %}
+                        <span class="badge-dash badge-warning">Low — {{ produit.stock }}</span>
+                    {% else %}
+                        <span class="badge-dash badge-success">{{ produit.stock }} in stock</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if produit.image %}
+                        <img src="/uploads/images/{{ produit.image }}" alt="{{ produit.title }}"
+                             style="width:36px; height:36px; object-fit:cover; border-radius:6px; border:1px solid var(--card-border);">
+                    {% else %}
+                        <span style="color:var(--text-muted); font-size:12px;">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a class="btn-outline-dash" href="{{ path('app_produit_show', {'id': produit.id}) }}">
+                        <i class="bi bi-eye"></i> Show
+                    </a>
+                    <a class="btn-outline-dash" href="{{ path('app_produit_edit', {'id': produit.id}) }}">
+                        <i class="bi bi-pencil"></i> Edit
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8" style="text-align:center; padding:40px; color:var(--text-muted);">
+                    <i class="bi bi-box-seam" style="font-size:24px; display:block; margin-bottom:8px;"></i>
+                    No products found
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

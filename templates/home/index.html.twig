@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyShop — Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #4f6ef7;
+            --accent-dark: #3a57d4;
+            --text: #0f1117;
+            --muted: #6b7280;
+            --bg: #f4f5f8;
+            --card: #ffffff;
+            --border: rgba(0,0,0,0.07);
+            --font: 'DM Sans', sans-serif;
+            --radius: 12px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #0f1117;
+            padding: 0 40px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 32px; height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 16px;
+        }
+
+        .nav-logo-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+        .btn-login {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: var(--font);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.18s;
+        }
+
+        .btn-login:hover { background: var(--accent-dark); color: white; }
+
+        .btn-dashboard {
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 8px;
+            padding: 7px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: var(--font);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.18s;
+        }
+
+        .btn-dashboard:hover { background: rgba(255,255,255,0.12); color: white; }
+
+        /* HERO */
+.hero {
+    background: #0f1117;
+    padding: 60px 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 520px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.hero h1 span { color: var(--accent); }
+
+.hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    margin: 0 0 24px;
+    text-align: left;
+}
+
+.search-bar {
+    max-width: 440px;
+    margin: 0;
+    position: relative;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 20px 12px 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.07);
+    color: white;
+    font-size: 14px;
+    font-family: var(--font);
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.search-bar input::placeholder { color: rgba(255,255,255,0.3); }
+
+.search-bar input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,110,247,0.2);
+}
+
+.search-bar i {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.3);
+    font-size: 16px;
+}
+
+/* FLOATING IMAGE */
+.hero-image {
+    flex-shrink: 0;
+    width: 380px;
+}
+
+.floating-image {
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 24px 48px rgba(79,110,247,0.25));
+}
+
+.floating-image img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+@keyframes float {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-16px); }
+    100% { transform: translateY(0px); }
+}
+
+@media (max-width: 768px) {
+    .hero-image { display: none; }
+    .hero h1 { font-size: 28px; }
+}
+
+        /* SEARCH */
+        .search-bar {
+            max-width: 500px;
+            margin: 32px auto 0;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px 12px 44px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.07);
+            color: white;
+            font-size: 14px;
+            font-family: var(--font);
+            outline: none;
+            transition: border-color 0.18s, box-shadow 0.18s;
+        }
+
+        .search-bar input::placeholder { color: rgba(255,255,255,0.3); }
+
+        .search-bar input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(79,110,247,0.2);
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 14px; top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.3);
+            font-size: 16px;
+        }
+
+        /* PRODUCTS SECTION */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+        }
+
+        .section-count {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* GRID */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: transform 0.18s, box-shadow 0.18s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            background: var(--bg);
+        }
+
+        .product-image-placeholder {
+            width: 100%;
+            height: 180px;
+            background: #f4f5f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d1d5db;
+            font-size: 36px;
+        }
+
+        .product-body {
+            padding: 14px 16px;
+        }
+
+        .product-category {
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .product-code {
+            font-size: 11px;
+            color: var(--muted);
+            font-family: monospace;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 16px;
+            color: #d1d5db;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0f1117;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding: 24px 40px;
+            text-align: center;
+            color: rgba(255,255,255,0.3);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+{# NAVBAR #}
+<nav>
+    <a class="nav-logo" href="/">
+        <div class="nav-logo-icon"><i class="bi bi-bag-heart-fill"></i></div>
+        <span class="nav-logo-text">MyShop</span>
+    </a>
+    <div class="nav-actions">
+        {% if app.user %}
+            <a href="{{ path('app_produit_index') }}" class="btn-dashboard">
+                <i class="bi bi-grid"></i> Dashboard
+            </a>
+            <a href="{{ path('app_logout') }}" class="btn-login">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        {% else %}
+            <a href="{{ path('app_login') }}" class="btn-login">
+                <i class="bi bi-box-arrow-in-right"></i> Admin Login
+            </a>
+        {% endif %}
+    </div>
+</nav>
+
+{# HERO #}
+<div class="hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Discover our <span>Products</span></h1>
+            <p>Browse our full catalogue of quality products at great prices.</p>
+            <div class="search-bar">
+                <i class="bi bi-search"></i>
+                <input type="text" id="searchInput" placeholder="Search products..." oninput="filterProducts()">
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-image">
+                <img src="/uploads/images/logo.jpg" alt="Shop">
+            </div>
+        </div>
+    </div>
+</div>
+
+{# PRODUCTS #}
+<div class="section">
+    <div class="section-header">
+        <h2 class="section-title">All Products</h2>
+        <span class="section-count" id="productCount">{{ produits|length }} items</span>
+    </div>
+
+    {% if produits is empty %}
+        <div class="empty-state">
+            <i class="bi bi-box-seam"></i>
+            <p style="font-size:16px; font-weight:500; margin-bottom:6px;">No products yet</p>
+            <p style="font-size:14px;">Check back soon!</p>
+        </div>
+    {% else %}
+        <div class="products-grid" id="productsGrid">
+    {% for produit in produits %}
+        <a href="{{ path('app_shop_show', {'id': produit.id}) }}"
+           style="text-decoration:none; color:inherit;"
+           class="product-card" data-title="{{ produit.title|lower }}">
+
+            {% if produit.image %}
+                <img class="product-image"
+                     src="/uploads/images/{{ produit.image }}"
+                     alt="{{ produit.title }}">
+            {% else %}
+                <div class="product-image-placeholder">
+                    <i class="bi bi-image"></i>
+                </div>
+            {% endif %}
+
+            <div class="product-body">
+                {% if produit.category is defined and produit.category %}
+                    <p class="product-category">{{ produit.category }}</p>
+                {% endif %}
+                <p class="product-title">{{ produit.title }}</p>
+                <div class="product-footer">
+                    <span class="product-price">{{ produit.price }} €</span>
+                    <span class="product-code">{{ produit.productcode }}</span>
+                </div>
+                <div style="margin-top:8px;">
+                    {% if produit.stock == 0 %}
+                        <span style="font-size:11px; background:#fee2e2; color:#b91c1c; padding:3px 8px; border-radius:20px; font-weight:500;">Out of stock</span>
+                    {% elseif produit.stock <= 5 %}
+                        <span style="font-size:11px; background:#fef3c7; color:#b45309; padding:3px 8px; border-radius:20px; font-weight:500;">Only {{ produit.stock }} left</span>
+                    {% else %}
+                        <span style="font-size:11px; background:#dcfce7; color:#15803d; padding:3px 8px; border-radius:20px; font-weight:500;">In stock</span>
+                    {% endif %}
+                </div>
+            </div>
+
+        </a>
+    {% endfor %}
+</div>
+
+    {% endif %}
+</div>
+
+<footer>
+    © 2026 MyShop — All rights reserved
+</footer>
+
+<script>
+    function filterProducts() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const cards = document.querySelectorAll('.product-card');
+        let visible = 0;
+        cards.forEach(card => {
+            const title = card.dataset.title;
+            const show = title.includes(query);
+            card.style.display = show ? 'block' : 'none';
+            if (show) visible++;
+        });
+        document.getElementById('productCount').textContent = visible + ' items';
+    }
+</script>
+
+</body>
+</html>

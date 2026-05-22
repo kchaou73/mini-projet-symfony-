@@ -1,0 +1,378 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ button_label|default('Save') }} Product — MyShop{% endblock %}
+
+{% block breadcrumb %}
+    <a href="{{ path('app_produit_index') }}">Products</a>
+    <i class="bi bi-chevron-right" style="font-size:10px;"></i>
+    <span class="current">{{ button_label|default('New Product') }}</span>
+{% endblock %}
+
+{% block body %}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">{{ button_label|default('New Product') }}</h1>
+        <p class="page-subtitle">Fill in the details below</p>
+    </div>
+    <a class="btn-outline-dash" href="{{ path('app_produit_index') }}">
+        <i class="bi bi-arrow-left"></i> Back to Products
+    </a>
+</div>
+
+<div class="dash-card" style="max-width: 680px;">
+    {{ form_start(form, {'attr': {'id': 'product-form'}}) }}
+
+                {# Title #}
+        <div class="field-group">
+            {{ form_label(form.title) }}
+            {{ form_widget(form.title, {'attr': {'placeholder': 'e.g. Nike Air Max 90'}}) }}
+            <div class="field-hint">Between 2 and 255 characters.</div>
+            {{ form_errors(form.title) }}
+        </div>
+        {# Price #}
+        <div class="field-group">
+            {{ form_label(form.price) }}
+            <div style="position:relative;">
+                <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:14px; pointer-events:none;">€</span>
+                {{ form_widget(form.price, {'attr': {'placeholder': '0.00', 'style': 'padding-left:28px;', 'min': '0', 'step': '0.01'}}) }}
+            </div>
+            <div class="field-hint">Must be a positive number under 100,000.</div>
+            {{ form_errors(form.price) }}
+        </div>
+        {# Description #}
+        <div class="field-group">
+            {{ form_label(form.descreption) }}
+            {{ form_widget(form.descreption, {'attr': {'placeholder': 'Describe the product in detail...', 'rows': 4, 'id': 'field-desc'}}) }}
+            <div style="display:flex; justify-content:space-between; margin-top:4px;">
+                <div class="field-hint">Minimum 10 characters.</div>
+                <span id="desc-counter" style="font-size:11px; color:var(--text-muted);">0 chars</span>
+            </div>
+            {{ form_errors(form.descreption) }}
+        </div>
+        <div class="field-group">
+        {{ form_label(form.stock) }}
+        {{ form_widget(form.stock, {'attr': {'placeholder': '0', 'min': '0'}}) }}
+        <div class="field-hint">Number of items available in stock.</div>
+        {{ form_errors(form.stock) }}
+        </div>
+
+{# Gallery Images #}
+<div class="field-group">
+    {{ form_label(form.galleryImages) }}
+
+    {% if produit is defined and produit.images|length > 0 %}
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            {% for image in produit.images %}
+                <img src="/uploads/images/{{ image.filename }}"
+                     style="width:64px; height:64px; object-fit:cover; border-radius:6px; border:1px solid var(--card-border);">
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {# Drop zone #}
+    <div id="gallery-zone"
+         style="border:2px dashed rgba(0,0,0,0.1); border-radius:var(--radius-sm); padding:20px; text-align:center; cursor:pointer; transition:border-color 0.18s, background 0.18s;"
+         onmouseover="this.style.borderColor='#4f6ef7'; this.style.background='rgba(79,110,247,0.03)';"
+         onmouseout="this.style.borderColor='rgba(0,0,0,0.1)'; this.style.background='transparent';"
+         onclick="document.querySelector('#gallery-field input[type=file]').click()">
+        <i class="bi bi-images" style="font-size:24px; color:var(--text-muted); display:block; margin-bottom:6px;"></i>
+        <p style="font-size:13px; color:var(--text-muted); margin:0;">Click to add gallery images</p>
+        <p style="font-size:11px; color:var(--text-muted); margin:4px 0 0;">Select multiple — JPG, PNG, WEBP</p>
+    </div>
+
+    {# Input hidden but in DOM #}
+    <div id="gallery-field" style="display:none;">
+        {{ form_widget(form.galleryImages, {'attr': {'multiple': 'multiple'}}) }}
+    </div>
+
+    <div id="gallery-preview" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;"></div>
+
+    {{ form_errors(form.galleryImages) }}
+</div>
+
+        {# Image field with preview #}
+        <div style="margin-bottom:18px;">
+            {{ form_label(form.image) }}
+
+            {% if produit is defined and produit.image %}
+                <div style="margin-bottom:10px; display:flex; align-items:center; gap:12px;">
+                    <img src="/uploads/images/{{ produit.image }}"
+                         style="width:72px; height:72px; object-fit:cover; border-radius:8px; border:1px solid var(--card-border);">
+                    <span style="font-size:12px; color:var(--text-muted);">
+                        Current image — upload a new one to replace it
+                    </span>
+                </div>
+            {% endif %}
+
+            {{ form_widget(form.image) }}
+            {{ form_errors(form.image) }}
+        </div>
+
+        <div style="margin-bottom:18px;">{{ form_row(form.category) }}</div>
+
+        <div style="display:flex; gap:10px; margin-top:24px; padding-top:20px; border-top:1px solid var(--card-border);">
+            <button class="btn-primary-dash" type="submit">
+                <i class="bi bi-check-lg"></i> {{ button_label|default('Save') }}
+            </button>
+            <a class="btn-outline-dash" href="{{ path('app_produit_index') }}">
+                Cancel
+            </a>
+        </div>
+
+    {{ form_end(form) }}
+</div>
+
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .dash-card .form-group,
+    .dash-card > form > div {
+        margin-bottom: 18px;
+    }
+    .dash-card label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: block;
+        margin-bottom: 6px;
+    }
+    .dash-card input,
+    .dash-card select,
+    .dash-card textarea {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid rgba(0,0,0,0.12);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        font-family: var(--font);
+        color: var(--text-primary);
+        background: var(--card-bg);
+        outline: none;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dash-card input:focus,
+    .dash-card select:focus,
+    .dash-card textarea:focus {
+        border-color: var(--sidebar-accent);
+        box-shadow: 0 0 0 3px rgba(79,110,247,0.12);
+    }
+    .dash-card textarea { resize: vertical; min-height: 100px; }
+    .dash-card .invalid-feedback,
+    .dash-card ul.list-unstyled {
+        font-size: 12px;
+        color: #dc2626;
+        margin-top: 4px;
+        list-style: none;
+        padding: 0;
+    }
+    @keyframes slideIn {
+    from { opacity: 0; transform: translateX(16px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+</style>
+{% endblock %}
+{% block javascripts %}
+{{ parent() }}
+<script>
+window.addEventListener('load', function() {
+
+    // Fix main image input
+    const imageWrapper = document.getElementById('file-input');
+    if (imageWrapper) {
+        const input = imageWrapper.tagName === 'INPUT' ? imageWrapper : imageWrapper.querySelector('input[type="file"]');
+        if (input && input !== imageWrapper) {
+            input.id = 'file-input';
+            imageWrapper.removeAttribute('id');
+        }
+        const realInput = document.getElementById('file-input');
+        if (realInput) {
+            realInput.addEventListener('change', function() {
+                const file = this.files[0];
+                if (!file) return;
+                const preview = document.getElementById('image-preview');
+                const wrapper = document.getElementById('preview-wrapper');
+                const filename = document.getElementById('preview-filename');
+                const size = document.getElementById('preview-size');
+                const reader = new FileReader();
+                reader.onload = e => {
+                    if (preview) preview.src = e.target.result;
+                    if (wrapper) wrapper.style.display = 'block';
+                    if (filename) filename.textContent = file.name;
+                    if (size) size.textContent = (file.size / 1024).toFixed(1) + ' KB';
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+    }
+
+window.addEventListener('load', function () {
+
+    const galleryInput = document.querySelector('#produit_galleryImages');
+
+    const galleryPreview = document.getElementById('gallery-preview');
+
+    if (!galleryInput) return;
+
+    galleryInput.addEventListener('change', function () {
+
+        galleryPreview.innerHTML = '';
+
+        Array.from(this.files).forEach(file => {
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+
+                const img = document.createElement('img');
+
+                img.src = e.target.result;
+
+                img.style.cssText = `
+                    width:64px;
+                    height:64px;
+                    object-fit:cover;
+                    border-radius:6px;
+                `;
+
+                galleryPreview.appendChild(img);
+            };
+
+            reader.readAsDataURL(file);
+        });
+    });
+});
+
+    // Character counter for description
+    const desc = document.getElementById('field-desc');
+    const counter = document.getElementById('desc-counter');
+    if (desc && counter) {
+        const updateCounter = () => {
+            const len = desc.value.length;
+            counter.textContent = len + ' chars';
+            counter.style.color = len < 10 ? '#dc2626' : '#16a34a';
+        };
+        desc.addEventListener('input', updateCounter);
+        updateCounter();
+    }
+
+    // Scroll to first error
+    const firstError = document.querySelector('.field-group ul.list-unstyled');
+    if (firstError) {
+        firstError.closest('.field-group').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+});
+
+// Validate on submit
+document.getElementById('product-form').addEventListener('submit', function(e) {
+    let errors = [];
+    const title    = document.querySelector('[name="produit[title]"]');
+    const price    = document.querySelector('[name="produit[price]"]');
+    const desc     = document.querySelector('[name="produit[descreption]"]');
+    const stock    = document.querySelector('[name="produit[stock]"]');
+    const category = document.querySelector('[name="produit[category]"]');
+
+    if (!title || title.value.trim() === '') errors.push('Title is required.');
+    else if (title.value.trim().length < 2) errors.push('Title must be at least 2 characters.');
+
+    if (!price || price.value.trim() === '') errors.push('Price is required.');
+    else if (parseFloat(price.value) <= 0) errors.push('Price must be a positive number.');
+
+    if (!desc || desc.value.trim() === '') errors.push('Description is required.');
+    else if (desc.value.trim().length < 10) errors.push('Description must be at least 10 characters.');
+
+    if (!stock || stock.value.trim() === '') errors.push('Stock is required.');
+    else if (parseInt(stock.value) < 0) errors.push('Stock must be 0 or more.');
+
+    if (!category || category.value === '') errors.push('Please select a category.');
+
+    if (errors.length > 0) {
+        e.preventDefault();
+        const old = document.getElementById('validation-prompt');
+        if (old) old.remove();
+
+        const prompt = document.createElement('div');
+        prompt.id = 'validation-prompt';
+        prompt.style.cssText = 'position:fixed; top:80px; right:24px; z-index:9999; background:white; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:10px; padding:16px 20px; max-width:360px; box-shadow:0 8px 24px rgba(0,0,0,0.1); animation:slideIn 0.25s ease;';
+
+        let html = '<div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">';
+        html += '<i class="bi bi-exclamation-circle" style="color:#dc2626; font-size:18px; flex-shrink:0;"></i>';
+        html += '<p style="font-size:13px; font-weight:600; color:#b91c1c; margin:0;">Please fix the following errors</p>';
+        html += '<button onclick="document.getElementById(\'validation-prompt\').remove()" style="margin-left:auto; background:none; border:none; cursor:pointer; color:#6b7280; font-size:16px; padding:0; flex-shrink:0;">×</button>';
+        html += '</div><ul style="margin:0; padding:0; list-style:none;">';
+        errors.forEach(err => {
+            html += `<li style="font-size:12px; color:#b91c1c; padding:4px 0; border-bottom:1px solid #fee2e2; display:flex; align-items:center; gap:6px;"><i class="bi bi-dot" style="font-size:16px; flex-shrink:0;"></i>${err}</li>`;
+        });
+        html += '</ul>';
+        prompt.innerHTML = html;
+        document.body.appendChild(prompt);
+
+        [title, price, desc, stock, category].forEach(field => {
+            if (field) {
+                if (field.value.trim() === '') {
+                    field.classList.add('is-invalid');
+                    field.classList.remove('is-valid');
+                } else {
+                    field.classList.add('is-valid');
+                    field.classList.remove('is-invalid');
+                }
+            }
+        });
+
+        setTimeout(() => {
+            const p = document.getElementById('validation-prompt');
+            if (p) {
+                p.style.transition = 'opacity 0.4s ease';
+                p.style.opacity = '0';
+                setTimeout(() => p.remove(), 400);
+            }
+        }, 6000);
+    }
+});
+
+// Price — numbers only
+const priceField = document.querySelector('[name="produit[price]"]');
+if (priceField) {
+    priceField.addEventListener('keypress', function(e) {
+        const char = String.fromCharCode(e.which);
+        if (!/[0-9.]/.test(char)) e.preventDefault();
+        if (char === '.' && this.value.includes('.')) e.preventDefault();
+    });
+    priceField.addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9.]/g, '');
+    });
+}
+
+// Real-time validation on blur
+document.querySelectorAll('.field-group input, .field-group textarea, .field-group select').forEach(field => {
+    field.addEventListener('blur', function() {
+        if (this.type === 'file') return;
+        if (this.value.trim() === '') {
+            this.classList.add('is-invalid');
+            this.classList.remove('is-valid');
+        } else {
+            this.classList.add('is-valid');
+            this.classList.remove('is-invalid');
+        }
+    });
+});
+
+// Symfony server-side error toast
+{% if not form.vars.valid and form.vars.submitted %}
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed; top:80px; right:24px; z-index:9999; background:#fee2e2; border:1px solid #fecaca; border-left:3px solid #dc2626; border-radius:10px; padding:14px 18px; display:flex; align-items:center; gap:10px; max-width:360px; box-shadow:0 8px 24px rgba(0,0,0,0.08);';
+    toast.innerHTML = '<i class="bi bi-exclamation-circle" style="color:#dc2626; font-size:18px; flex-shrink:0;"></i><div><p style="font-size:13px; font-weight:500; color:#b91c1c; margin:0;">Please fix the errors below</p><p style="font-size:12px; color:#dc2626; margin:4px 0 0;">Check all highlighted fields and try again.</p></div>';
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.style.transition = 'opacity 0.4s ease';
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 400);
+    }, 5000);
+{% endif %}
+</script>
+{% endblock %}

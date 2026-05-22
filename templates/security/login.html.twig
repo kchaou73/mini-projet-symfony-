@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sign In — MyShop{% endblock %}
+
+{% block body %}
+
+<div style="min-height: calc(100vh - 60px); display:flex; align-items:center; justify-content:center;">
+    <div style="width:100%; max-width:420px;">
+
+        {# Logo #}
+        <div style="text-align:center; margin-bottom:32px;">
+            <div style="width:48px; height:48px; background:#4f6ef7; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:16px;">
+                <i class="bi bi-bag-heart-fill" style="font-size:22px; color:white;"></i>
+            </div>
+            <h1 style="font-size:22px; font-weight:600; letter-spacing:-0.5px; margin:0;">Welcome back</h1>
+            <p style="font-size:14px; color:var(--text-muted); margin:6px 0 0;">Sign in to your MyShop dashboard</p>
+        </div>
+
+        {# Card #}
+        <div class="dash-card">
+
+            {% if error %}
+                <div style="background:#fee2e2; border:1px solid #fecaca; border-radius:var(--radius-sm); padding:10px 14px; margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+                    <i class="bi bi-exclamation-circle" style="color:#dc2626; font-size:15px; flex-shrink:0;"></i>
+                    <span style="font-size:13px; color:#b91c1c;">{{ error.messageKey|trans(error.messageData, 'security') }}</span>
+                </div>
+            {% endif %}
+
+            {% if app.user %}
+                <div style="background:#dcfce7; border:1px solid #bbf7d0; border-radius:var(--radius-sm); padding:10px 14px; margin-bottom:20px; font-size:13px; color:#15803d;">
+                    You are logged in as {{ app.user.userIdentifier }}.
+                    <a href="{{ path('app_logout') }}" style="color:#15803d; font-weight:500;">Logout</a>
+                </div>
+            {% endif %}
+
+            <form method="post">
+
+                <div style="margin-bottom:16px;">
+                    <label for="inputEmail" style="font-size:12px; font-weight:500; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:6px;">
+                        Email
+                    </label>
+                    <input type="email"
+                           value="{{ last_username }}"
+                           name="email"
+                           id="inputEmail"
+                           autocomplete="email"
+                           required
+                           autofocus
+                           placeholder="you@example.com"
+                           style="width:100%; padding:9px 12px; border:1px solid rgba(0,0,0,0.12); border-radius:var(--radius-sm); font-size:14px; font-family:var(--font); color:var(--text-primary); background:var(--card-bg); outline:none; transition:border-color 0.18s ease, box-shadow 0.18s ease;"
+                           onfocus="this.style.borderColor='#4f6ef7'; this.style.boxShadow='0 0 0 3px rgba(79,110,247,0.12)'"
+                           onblur="this.style.borderColor='rgba(0,0,0,0.12)'; this.style.boxShadow='none'">
+                </div>
+
+                <div style="margin-bottom:24px;">
+                    <label for="inputPassword" style="font-size:12px; font-weight:500; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:6px;">
+                        Password
+                    </label>
+                    <input type="password"
+                           name="password"
+                           id="inputPassword"
+                           autocomplete="current-password"
+                           required
+                           placeholder="••••••••"
+                           style="width:100%; padding:9px 12px; border:1px solid rgba(0,0,0,0.12); border-radius:var(--radius-sm); font-size:14px; font-family:var(--font); color:var(--text-primary); background:var(--card-bg); outline:none; transition:border-color 0.18s ease, box-shadow 0.18s ease;"
+                           onfocus="this.style.borderColor='#4f6ef7'; this.style.boxShadow='0 0 0 3px rgba(79,110,247,0.12)'"
+                           onblur="this.style.borderColor='rgba(0,0,0,0.12)'; this.style.boxShadow='none'">
+                </div>
+
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <button type="submit" class="btn-primary-dash" style="width:100%; justify-content:center; padding:10px;">
+                    <i class="bi bi-box-arrow-in-right"></i> Sign in
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

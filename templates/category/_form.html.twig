@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ button_label|default('Save') }} Category — MyShop{% endblock %}
+
+{% block breadcrumb %}
+    <a href="{{ path('app_category_index') }}">Categories</a>
+    <i class="bi bi-chevron-right" style="font-size:10px;"></i>
+    <span class="current">{{ button_label|default('New Category') }}</span>
+{% endblock %}
+
+{% block body %}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">{{ button_label|default('New Category') }}</h1>
+        <p class="page-subtitle">Fill in the details below</p>
+    </div>
+    <a class="btn-outline-dash" href="{{ path('app_category_index') }}">
+        <i class="bi bi-arrow-left"></i> Back to Categories
+    </a>
+</div>
+
+<div class="dash-card" style="max-width: 680px;">
+    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+        <div style="margin-bottom:18px;">
+            {{ form_row(form.name) }}
+        </div>
+
+        <div style="margin-bottom:18px;">
+            {{ form_row(form.description) }}
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:24px; padding-top:20px; border-top:1px solid var(--card-border);">
+            <button class="btn-primary-dash" type="submit">
+                <i class="bi bi-check-lg"></i> {{ button_label|default('Save') }}
+            </button>
+            <a class="btn-outline-dash" href="{{ path('app_category_index') }}">
+                Cancel
+            </a>
+        </div>
+
+    {{ form_end(form) }}
+</div>
+
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .dash-card .form-group,
+    .dash-card > form > div {
+        margin-bottom: 18px;
+    }
+    .dash-card label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: block;
+        margin-bottom: 6px;
+    }
+    .dash-card input,
+    .dash-card select,
+    .dash-card textarea {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid rgba(0,0,0,0.12);
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        font-family: var(--font);
+        color: var(--text-primary);
+        background: var(--card-bg);
+        outline: none;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dash-card input:focus,
+    .dash-card select:focus,
+    .dash-card textarea:focus {
+        border-color: var(--sidebar-accent);
+        box-shadow: 0 0 0 3px rgba(79,110,247,0.12);
+    }
+    .dash-card textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+    .dash-card .invalid-feedback,
+    .dash-card ul.list-unstyled {
+        font-size: 12px;
+        color: #dc2626;
+        margin-top: 4px;
+        list-style: none;
+        padding: 0;
+    }
+</style>
+{% endblock %}

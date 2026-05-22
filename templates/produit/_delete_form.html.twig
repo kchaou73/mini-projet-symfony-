@@ -1,0 +1,8 @@
+<form method="post"
+      action="{{ path('app_produit_delete', {'id': produit.id}) }}"
+      onsubmit="return confirm('Are you sure you want to delete {{ produit.title }}? This action cannot be undone.');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ produit.id) }}">
+    <button type="submit" class="btn-outline-dash" style="color:#dc2626; border-color:#fecaca;">
+        <i class="bi bi-trash"></i> Delete Product
+    </button>
+</form>
