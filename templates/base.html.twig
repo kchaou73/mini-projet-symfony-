@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Dashboard — MyShop{% endblock %}</title>
+    <title>{% block title %}Dashboard — TGARBI3A{% endblock %}</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,14 +19,19 @@
 
     <style>
         :root {
+            {% if is_granted('ROLE_ADMIN') %}
             --sidebar-width: 260px;
+            --topbar-height: 60px;
+            {% else %}
+            --sidebar-width: 0px;
+            --topbar-height: 0px;
+            {% endif %}
             --sidebar-bg: #0f1117;
             --sidebar-border: rgba(255,255,255,0.07);
             --sidebar-text: rgba(255,255,255,0.55);
             --sidebar-text-active: #ffffff;
             --sidebar-accent: #4f6ef7;
             --sidebar-accent-bg: rgba(79,110,247,0.12);
-            --topbar-height: 60px;
             --body-bg: #f4f5f8;
             --card-bg: #ffffff;
             --card-border: rgba(0,0,0,0.07);
@@ -538,12 +543,13 @@
 <!-- ══════════════════════════════════════════════════ -->
 <!--  SIDEBAR                                          -->
 <!-- ══════════════════════════════════════════════════ -->
+{% if is_granted('ROLE_ADMIN') %}
 <aside id="sidebar">
 
     <!-- Logo -->
     <a class="sidebar-logo" href="/">
-        <div class="sidebar-logo-icon"><i class="bi bi-bag-heart-fill"></i></div>
-        <span class="sidebar-logo-text">MyShop</span>
+        <img src="/uploads/images/logo.jpg" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(255,255,255,0.25);" alt="TGARBI3A">
+        <span class="sidebar-logo-text" style="margin-left: 8px;">TGARBI3A</span>
         <span class="sidebar-logo-badge">Admin</span>
     </a>
 
@@ -562,6 +568,13 @@
             <a href="/analytics" class="sidebar-link {% if app.request.pathinfo starts with '/analytics' %}active{% endif %}">
                 <i class="bi bi-bar-chart"></i>
                 Analytics
+            </a>
+        </div>
+
+        <div class="nav-item-wrapper">
+            <a href="/admin/commandes" class="sidebar-link {% if app.request.pathinfo starts with '/admin/commandes' %}active{% endif %}">
+                <i class="bi bi-receipt"></i>
+                Commandes
             </a>
         </div>
     </div>
@@ -631,11 +644,13 @@
 </div>
 
 </aside>
+{% endif %}
 
 
 <!-- ══════════════════════════════════════════════════ -->
 <!--  TOPBAR                                           -->
 <!-- ══════════════════════════════════════════════════ -->
+{% if is_granted('ROLE_ADMIN') %}
 <header id="topbar">
 
     <!-- Breadcrumb -->
@@ -656,6 +671,7 @@
     </div>
 
 </header>
+{% endif %}
 
 
 <!-- ══════════════════════════════════════════════════ -->

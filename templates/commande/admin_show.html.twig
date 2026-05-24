@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail de la Commande #{{ commande.id }} — MyShop{% endblock %}
+
+{% block breadcrumb %}
+    <a href="/">Accueil</a>
+    <i class="bi bi-chevron-right" style="font-size:10px;"></i>
+    <a href="{{ path('app_admin_commande_index') }}">Commandes</a>
+    <i class="bi bi-chevron-right" style="font-size:10px;"></i>
+    <span class="current">Commande #{{ commande.id }}</span>
+{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Commande #{{ commande.id }}</h1>
+        <p class="page-subtitle">Passée par {{ commande.user.email }} le {{ commande.createdAt|date('d/m/Y H:i') }}</p>
+    </div>
+    <div>
+        <a href="{{ path('app_admin_commande_index') }}" class="btn-outline-dash">
+            <i class="bi bi-arrow-left"></i> Retour à la liste
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="dash-card">
+            <h3 style="font-size:16px; font-weight:600; margin-bottom:20px; color:var(--text-primary);">Articles Commandés</h3>
+            <div class="table-responsive">
+                <table class="dash-table">
+                    <thead>
+                        <tr>
+                            <th>Article</th>
+                            <th>Code Produit</th>
+                            <th style="text-align: center;">Quantité</th>
+                            <th style="text-align: right;">Prix Unitaire</th>
+                            <th style="text-align: right;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in commande.items %}
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        {% if item.produit.image %}
+                                            <img src="/uploads/images/{{ item.produit.image }}" alt="{{ item.produit.title }}" style="width:40px; height:40px; object-fit:cover; border-radius:6px; border:1px solid var(--card-border);">
+                                        {% else %}
+                                            <div style="width:40px; height:40px; border-radius:6px; background:#f4f5f8; display:flex; align-items:center; justify-content:center; color:#d1d5db; border:1px solid var(--card-border);">
+                                                <i class="bi bi-image" style="font-size:16px;"></i>
+                                            </div>
+                                        {% endif %}
+                                        <span style="font-weight:500;">{{ item.produit.title }}</span>
+                                    </div>
+                                </td>
+                                <td style="font-family:var(--font-mono); font-size:13px; color:var(--text-muted);">
+                                    {{ item.produit.productcode }}
+                                </td>
+                                <td style="text-align: center; font-weight:500;">{{ item.quantity }}</td>
+                                <td style="text-align: right; font-family:var(--font-mono);">{{ item.price|number_format(2, ',', ' ') }} €</td>
+                                <td style="text-align: right; font-weight:600; font-family:var(--font-mono);">
+                                    {{ (item.price * item.quantity)|number_format(2, ',', ' ') }} €
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="dash-card" style="margin-bottom: 20px;">
+            <h3 style="font-size:16px; font-weight:600; margin-bottom:20px; color:var(--text-primary);">Détails de la Commande</h3>
+            
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; font-size:14px;">
+                    <span style="color:var(--text-muted);">Statut</span>
+                    <div>
+                        {% if commande.status == 'en_attente' %}
+                            <span class="badge-dash badge-warning">En attente</span>
+                        {% elseif commande.status == 'validee' %}
+                            <span class="badge-dash badge-success">Validée</span>
+                        {% elseif commande.status == 'refusee' %}
+                            <span class="badge-dash badge-danger">Refusée</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:14px;">
+                    <span style="color:var(--text-muted);">Date de création</span>
+                    <span style="font-weight:500;">{{ commande.createdAt|date('d/m/Y H:i') }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:14px;">
+                    <span style="color:var(--text-muted);">Client</span>
+                    <span style="font-weight:500;">{{ commande.user.email }}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:600; border-top:1px solid var(--card-border); padding-top:12px; margin-top:4px;">
+                    <span>Total</span>
+                    <span style="color:var(--sidebar-accent);">{{ commande.totalPrice|number_format(2, ',', ' ') }} €</span>
+                </div>
+            </div>
+        </div>
+
+        {% if commande.status == 'en_attente' %}
+            <div class="dash-card">
+                <h3 style="font-size:16px; font-weight:600; margin-bottom:16px; color:var(--text-primary);">Actions Administrateur</h3>
+                <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px; line-height:1.5;">
+                    Veuillez valider ou refuser cette commande après vérification. Si vous refusez la commande, les stocks des produits seront automatiquement recrédités.
+                </p>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <form action="{{ path('app_admin_commande_valider', {'id': commande.id}) }}" method="POST" style="width:100%;">
+                        <button type="submit" class="btn-primary-dash" style="width:100%; justify-content:center; background:#16a34a;">
+                            <i class="bi bi-check-circle-fill"></i> Valider la commande
+                        </button>
+                    </form>
+                    <form action="{{ path('app_admin_commande_refuser', {'id': commande.id}) }}" method="POST" style="width:100%;" onsubmit="return confirm('Êtes-vous sûr de vouloir refuser cette commande ? Les stocks associés seront restaurés.');">
+                        <button type="submit" class="btn-primary-dash" style="width:100%; justify-content:center; background:#dc2626;">
+                            <i class="bi bi-x-circle-fill"></i> Refuser la commande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

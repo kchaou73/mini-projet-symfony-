@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte — TGARBI3A</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #4f6ef7;
+            --accent-dark: #3a57d4;
+            --accent-glow: rgba(79,110,247,0.18);
+            --text: #0f1117;
+            --muted: #6b7280;
+            --bg: #f4f5f8;
+            --card: #ffffff;
+            --border: rgba(0,0,0,0.08);
+            --font: 'DM Sans', sans-serif;
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ── ANIMATED BACKGROUND ─────────────────── */
+        .bg-decoration {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.12;
+            animation: drift 20s ease-in-out infinite;
+        }
+
+        .bg-circle:nth-child(1) {
+            width: 600px; height: 600px;
+            background: #4f6ef7;
+            top: -200px; right: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-circle:nth-child(2) {
+            width: 400px; height: 400px;
+            background: #7c3aed;
+            bottom: -150px; left: -100px;
+            animation-delay: -7s;
+        }
+
+        .bg-circle:nth-child(3) {
+            width: 300px; height: 300px;
+            background: #06b6d4;
+            top: 50%; left: 50%;
+            animation-delay: -14s;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -20px) scale(1.05); }
+            50% { transform: translate(-20px, 30px) scale(0.95); }
+            75% { transform: translate(15px, 15px) scale(1.02); }
+        }
+
+        /* ── LEFT PANEL (BRANDING) ───────────────── */
+        .left-panel {
+            flex: 0 0 45%;
+            background: #0f1117;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -50%;
+            width: 100%; height: 200%;
+            background: radial-gradient(ellipse, rgba(79,110,247,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 2;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .brand-logo {
+            width: 64px; height: 64px;
+            background: var(--accent);
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 32px rgba(79,110,247,0.3);
+        }
+
+        .brand-logo i { font-size: 28px; color: white; }
+
+        .brand-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .brand-title span { color: var(--accent); }
+
+        .brand-subtitle {
+            font-size: 15px;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .brand-features {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .brand-feature {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        .brand-feature-icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: rgba(79,110,247,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-feature-icon i { font-size: 16px; color: var(--accent); }
+
+        /* ── RIGHT PANEL (FORM) ──────────────────── */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .form-header {
+            margin-bottom: 32px;
+        }
+
+        .form-header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* ── FLASH MESSAGES ──────────────────── */
+        .flash-msg {
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .flash-msg.error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+        }
+
+        .flash-msg.success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #15803d;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── FORM CARD ───────────────────────── */
+        .form-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #c4c9d4;
+            transition: color 0.18s;
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 14px 11px 42px;
+            border: 1.5px solid rgba(0,0,0,0.1);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: var(--font);
+            color: var(--text);
+            background: #fafbfc;
+            outline: none;
+            transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+            background: white;
+        }
+
+        .form-input:focus + i,
+        .form-input:focus ~ i {
+            color: var(--accent);
+        }
+
+        .form-input::placeholder { color: #b8bcc8; }
+
+        /* ── SUBMIT BUTTON ───────────────────── */
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: var(--font);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.18s, transform 0.12s, box-shadow 0.18s;
+            margin-top: 6px;
+        }
+
+        .btn-register:hover {
+            background: var(--accent-dark);
+            box-shadow: 0 6px 20px rgba(79,110,247,0.25);
+        }
+
+        .btn-register:active { transform: scale(0.98); }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .form-footer a {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.18s;
+        }
+
+        .form-footer a:hover { color: var(--accent-dark); }
+
+        /* ── PASSWORD STRENGTH ────────────────── */
+        .pwd-strength {
+            height: 3px;
+            border-radius: 3px;
+            background: rgba(0,0,0,0.06);
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .pwd-strength-bar {
+            height: 100%;
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .pwd-hint {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* ── RESPONSIVE ──────────────────────── */
+        @media (max-width: 900px) {
+            body { flex-direction: column; overflow: auto; }
+            .left-panel {
+                flex: none;
+                padding: 40px 24px;
+            }
+            .brand-features { display: none; }
+            .brand-subtitle { margin-bottom: 0; }
+            .right-panel { padding: 32px 20px; }
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+        }
+
+        @media (max-width: 500px) {
+            .left-panel { padding: 32px 20px; }
+            .brand-title { font-size: 24px; }
+            .form-card { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-decoration">
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+</div>
+
+<!-- ── LEFT BRANDING PANEL ───────────────────── -->
+<div class="left-panel">
+    <div class="brand-content">
+        <div class="brand-logo" style="background: none; box-shadow: none; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+            <img src="/uploads/images/logo.jpg" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 8px 32px rgba(255,255,255,0.15);" alt="TGARBI3A">
+        </div>
+        <h2 class="brand-title">Bienvenue sur <span>TGARBI3A</span></h2>
+        <p class="brand-subtitle">
+            Créez votre compte pour accéder à notre catalogue, ajouter vos articles favoris au panier et passer vos commandes en toute simplicité.
+        </p>
+        <div class="brand-features">
+            <div class="brand-feature">
+                <div class="brand-feature-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <span>Commandez rapidement et facilement</span>
+            </div>
+            <div class="brand-feature">
+                <div class="brand-feature-icon"><i class="bi bi-shield-check"></i></div>
+                <span>Vos données sont protégées et sécurisées</span>
+            </div>
+            <div class="brand-feature">
+                <div class="brand-feature-icon"><i class="bi bi-truck"></i></div>
+                <span>Livraison gratuite sur toutes les commandes</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── RIGHT FORM PANEL ──────────────────────── -->
+<div class="right-panel">
+    <div class="form-container">
+
+        <div class="form-header">
+            <h1>Créer votre compte</h1>
+            <p>Rejoignez des milliers de clients satisfaits sur TGARBI3A</p>
+        </div>
+
+        {# Flash messages #}
+        {% for type, messages in app.flashes(['success','error','warning','info']) %}
+            {% for message in messages %}
+                <div class="flash-msg {{ type }}">
+                    <i class="bi bi-{% if type == 'error' %}exclamation-circle{% else %}check-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        <div class="form-card">
+            <form method="post" id="registerForm">
+
+                <div class="form-group">
+                    <label for="inputName">Nom complet</label>
+                    <div class="input-wrapper">
+                        <input class="form-input" type="text"
+                               name="full_name" id="inputName"
+                               autocomplete="name" required autofocus
+                               placeholder="Ahmed Kchaou"
+                               value="{{ last_name }}">
+                        <i class="bi bi-person"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="inputEmail">Adresse email</label>
+                    <div class="input-wrapper">
+                        <input class="form-input" type="email"
+                               name="email" id="inputEmail"
+                               autocomplete="email" required
+                               placeholder="vous@exemple.com"
+                               value="{{ last_email }}">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inputPassword">Mot de passe</label>
+                        <div class="input-wrapper">
+                            <input class="form-input" type="password"
+                                   name="password" id="inputPassword"
+                                   autocomplete="new-password" required
+                                   placeholder="••••••••"
+                                   oninput="checkStrength(this.value)">
+                            <i class="bi bi-lock"></i>
+                        </div>
+                        <div class="pwd-strength"><div class="pwd-strength-bar" id="pwdBar"></div></div>
+                        <p class="pwd-hint" id="pwdHint">Minimum 6 caractères</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inputPasswordConfirm">Confirmation</label>
+                        <div class="input-wrapper">
+                            <input class="form-input" type="password"
+                                   name="password_confirm" id="inputPasswordConfirm"
+                                   autocomplete="new-password" required
+                                   placeholder="••••••••">
+                            <i class="bi bi-lock-fill"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-register">
+                    <i class="bi bi-person-plus-fill"></i> Créer mon compte
+                </button>
+
+            </form>
+        </div>
+
+        <div class="form-footer">
+            Déjà un compte ?
+            <a href="{{ path('app_login') }}">Se connecter <i class="bi bi-arrow-right" style="font-size:12px;"></i></a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function checkStrength(pwd) {
+    const bar = document.getElementById('pwdBar');
+    const hint = document.getElementById('pwdHint');
+    let score = 0;
+    if (pwd.length >= 6) score++;
+    if (pwd.length >= 10) score++;
+    if (/[A-Z]/.test(pwd)) score++;
+    if (/[0-9]/.test(pwd)) score++;
+    if (/[^A-Za-z0-9]/.test(pwd)) score++;
+
+    const pct = Math.min(score * 20, 100);
+    bar.style.width = pct + '%';
+
+    if (pct <= 20) { bar.style.background = '#ef4444'; hint.textContent = 'Très faible'; }
+    else if (pct <= 40) { bar.style.background = '#f97316'; hint.textContent = 'Faible'; }
+    else if (pct <= 60) { bar.style.background = '#eab308'; hint.textContent = 'Moyen'; }
+    else if (pct <= 80) { bar.style.background = '#22c55e'; hint.textContent = 'Fort'; }
+    else { bar.style.background = '#16a34a'; hint.textContent = 'Très fort'; }
+
+    if (pwd.length === 0) { bar.style.width = '0%'; hint.textContent = 'Minimum 6 caractères'; }
+}
+</script>
+
+</body>
+</html>

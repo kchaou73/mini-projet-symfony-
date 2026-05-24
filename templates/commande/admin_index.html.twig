@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Commandes — MyShop{% endblock %}
+
+{% block breadcrumb %}
+    <a href="/">Accueil</a>
+    <i class="bi bi-chevron-right" style="font-size:10px;"></i>
+    <span class="current">Commandes</span>
+{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Commandes Clients</h1>
+        <p class="page-subtitle">Visualisez, validez et gérez toutes les commandes reçues.</p>
+    </div>
+</div>
+
+<div class="dash-card">
+    {% if commandes is empty %}
+        <div style="text-align:center; padding:48px 0; color:var(--text-muted);">
+            <i class="bi bi-receipt" style="font-size:48px; color:#d1d5db; display:block; margin-bottom:16px;"></i>
+            <h3 style="font-size:16px; font-weight:600; color:var(--text-primary); margin-bottom:4px;">Aucune commande</h3>
+            <p style="font-size:13px;">Il n'y a pas encore de commande enregistrée dans la boutique.</p>
+        </div>
+    {% else %}
+        <div class="table-responsive">
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th style="width: 80px;">ID</th>
+                        <th>Client</th>
+                        <th>Date de création</th>
+                        <th>Prix Total</th>
+                        <th style="text-align: center;">Statut</th>
+                        <th style="text-align: right; width: 150px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for commande in commandes %}
+                        <tr>
+                            <td style="font-family: var(--font-mono); font-weight: 500; color: var(--sidebar-accent);">
+                                #{{ commande.id }}
+                            </td>
+                            <td>
+                                <div style="font-weight:500;">{{ commande.user.email }}</div>
+                            </td>
+                            <td style="color: var(--text-muted); font-size:13px;">
+                                {{ commande.createdAt|date('d/m/Y H:i') }}
+                            </td>
+                            <td style="font-weight: 600; font-family: var(--font-mono);">
+                                {{ commande.totalPrice|number_format(2, ',', ' ') }} €
+                            </td>
+                            <td style="text-align: center;">
+                                {% if commande.status == 'en_attente' %}
+                                    <span class="badge-dash badge-warning">
+                                        <i class="bi bi-clock-history" style="margin-right:4px;"></i> En attente
+                                    </span>
+                                {% elseif commande.status == 'validee' %}
+                                    <span class="badge-dash badge-success">
+                                        <i class="bi bi-check-circle-fill" style="margin-right:4px;"></i> Validée
+                                    </span>
+                                {% elseif commande.status == 'refusee' %}
+                                    <span class="badge-dash badge-danger">
+                                        <i class="bi bi-x-circle-fill" style="margin-right:4px;"></i> Refusée
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td style="text-align: right;">
+                                <a href="{{ path('app_admin_commande_show', {'id': commande.id}) }}" class="btn-outline-dash" style="padding: 5px 10px; font-size:12px;">
+                                    <i class="bi bi-eye"></i> Détails
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

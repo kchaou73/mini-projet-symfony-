@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Nouvelle Commande TGARBI3A</title>
+    <style>
+        body {
+            font-family: 'DM Sans', Arial, sans-serif;
+            background-color: #f4f5f8;
+            color: #0f1117;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.07);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .header {
+            background: #0f1117;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            color: #ffffff;
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        .header span {
+            color: #4f6ef7;
+        }
+        .content {
+            padding: 30px;
+        }
+        .client-info {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+            border-left: 4px solid #4f6ef7;
+        }
+        .client-info p {
+            margin: 4px 0;
+            font-size: 14px;
+        }
+        .client-title {
+            font-weight: 600;
+            color: #0f1117;
+            margin-bottom: 8px !important;
+            font-size: 15px !important;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+        th {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #6b7280;
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.07);
+            text-align: left;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            font-size: 14px;
+            color: #0f1117;
+            vertical-align: middle;
+        }
+        .total-row td {
+            font-weight: 600;
+            font-size: 16px;
+            border-top: 2px solid #0f1117;
+            border-bottom: none;
+            padding-top: 16px;
+        }
+        .btn-action {
+            display: block;
+            text-align: center;
+            background: #4f6ef7;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        .btn-action:hover {
+            background: #3a57d4;
+        }
+        .footer {
+            background: #0f1117;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Nouvelle Commande sur <span>TGARBI3A</span></h1>
+        </div>
+        <div class="content">
+            <p style="font-size: 15px; margin-top: 0; line-height: 1.6;">Bonjour l'Administrateur,</p>
+            <p style="font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 24px;">Une nouvelle commande a été passée sur votre boutique en ligne. Voici les détails :</p>
+
+            <div class="client-info">
+                <p class="client-title">Informations du Client</p>
+                <p><strong>Nom Complet :</strong> {{ user.fullName|default('Non renseigné') }}</p>
+                <p><strong>Email :</strong> {{ user.email }}</p>
+                <p><strong>ID Commande :</strong> #{{ commande.id }}</p>
+                <p><strong>Date :</strong> {{ commande.createdAt|date('d/m/Y H:i') }}</p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Article</th>
+                        <th style="text-align: center;">Qté</th>
+                        <th style="text-align: right;">Prix Unit.</th>
+                        <th style="text-align: right;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in commande.items %}
+                        <tr>
+                            <td>{{ item.produit.title }}</td>
+                            <td style="text-align: center;">{{ item.quantity }}</td>
+                            <td style="text-align: right;">{{ item.price }} €</td>
+                            <td style="text-align: right;">{{ (item.price * item.quantity)|number_format(2, ',', ' ') }} €</td>
+                        </tr>
+                    {% endfor %}
+                    <tr class="total-row">
+                        <td colspan="2">Total Général</td>
+                        <td></td>
+                        <td style="text-align: right; color: #4f6ef7;">{{ commande.totalPrice|number_format(2, ',', ' ') }} €</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <a href="http://localhost:8000/admin/commandes/{{ commande.id }}" class="btn-action" style="color: #ffffff;">
+                Gérer la commande sur le Dashboard
+            </a>
+        </div>
+        <div class="footer">
+            © 2026 TGARBI3A — Tous droits réservés.
+        </div>
+    </div>
+</body>
+</html>

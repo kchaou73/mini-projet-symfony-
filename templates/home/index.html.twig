@@ -1,22 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyShop — Home</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>TGARBI3A — Premium Streetwear Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         :root {
-            --accent: #4f6ef7;
-            --accent-dark: #3a57d4;
+            --accent: #111111;
+            --accent-glow: rgba(0, 0, 0, 0.05);
+            --accent-red: #ef4444;
             --text: #0f1117;
             --muted: #6b7280;
-            --bg: #f4f5f8;
+            --bg: #f9f9fb;
             --card: #ffffff;
-            --border: rgba(0,0,0,0.07);
-            --font: 'DM Sans', sans-serif;
-            --radius: 12px;
+            --border: rgba(0,0,0,0.06);
+            --font: 'Plus Jakarta Sans', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,19 +29,39 @@
             font-family: var(--font);
             background: var(--bg);
             color: var(--text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* NAVBAR */
+        /* ── TOP ANNOUNCEMENT BAR ────────────────── */
+        .announcement-bar {
+            background: #000000;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 8px 20px;
+            z-index: 101;
+            position: relative;
+        }
+
+        /* ── NAVBAR ──────────────────────────────── */
         nav {
-            background: #0f1117;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
             padding: 0 40px;
-            height: 60px;
+            height: 70px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             position: sticky;
             top: 0;
             z-index: 100;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
         }
 
         .nav-logo {
@@ -47,230 +71,384 @@
             text-decoration: none;
         }
 
-        .nav-logo-icon {
-            width: 32px; height: 32px;
-            background: var(--accent);
-            border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            color: white; font-size: 16px;
+        .nav-logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid #000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
         .nav-logo-text {
-            font-size: 16px;
-            font-weight: 600;
-            color: white;
+            font-size: 18px;
+            font-weight: 800;
+            color: #000000;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
-        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-menu-link {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-menu-link:hover {
+            color: #000000;
+        }
+
+        .nav-actions { display: flex; align-items: center; gap: 14px; }
 
         .btn-login {
-            background: var(--accent);
+            background: #000000;
             color: white;
             border: none;
-            border-radius: 8px;
-            padding: 8px 18px;
-            font-size: 13px;
-            font-weight: 500;
+            border-radius: var(--radius-sm);
+            padding: 9px 20px;
+            font-size: 12px;
+            font-weight: 600;
             font-family: var(--font);
             cursor: pointer;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: background 0.18s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s var(--transition);
         }
 
-        .btn-login:hover { background: var(--accent-dark); color: white; }
+        .btn-login:hover { background: #333333; color: white; transform: translateY(-1px); }
 
         .btn-dashboard {
-            background: rgba(255,255,255,0.08);
-            color: rgba(255,255,255,0.85);
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 8px;
-            padding: 7px 16px;
-            font-size: 13px;
-            font-weight: 500;
+            background: #ffffff;
+            color: #000000;
+            border: 1.5px solid #000000;
+            border-radius: var(--radius-sm);
+            padding: 8px 18px;
+            font-size: 12px;
+            font-weight: 600;
             font-family: var(--font);
             cursor: pointer;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: background 0.18s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s var(--transition);
         }
 
-        .btn-dashboard:hover { background: rgba(255,255,255,0.12); color: white; }
+        .btn-dashboard:hover { background: #f3f4f6; color: #000000; }
 
-        /* HERO */
-.hero {
-    background: #0f1117;
-    padding: 60px 40px;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
-    overflow: hidden;
-}
+        /* ── PREMIUM CAROUSEL ────────────────────── */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 105px);
+            min-height: 500px;
+            background: #09090b;
+            overflow: hidden;
+        }
 
-.hero-content {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-}
+        .carousel-slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), visibility 1.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-.hero-text {
-    flex: 1;
-    max-width: 520px;
-}
+        .carousel-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
 
-.hero h1 {
-    font-size: 42px;
-    font-weight: 600;
-    color: white;
-    letter-spacing: -1px;
-    margin-bottom: 14px;
-    text-align: left;
-}
+        .carousel-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: brightness(0.65) contrast(1.05);
+            transform: scale(1.05);
+            transition: transform 8s ease;
+        }
 
-.hero h1 span { color: var(--accent); }
+        .carousel-slide.active .carousel-bg {
+            transform: scale(1);
+        }
 
-.hero p {
-    font-size: 16px;
-    color: rgba(255,255,255,0.5);
-    line-height: 1.7;
-    margin: 0 0 24px;
-    text-align: left;
-}
+        .carousel-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(9,9,11,0.2) 0%, rgba(9,9,11,0.7) 100%);
+        }
 
-.search-bar {
-    max-width: 440px;
-    margin: 0;
-    position: relative;
-}
+        .carousel-content {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            color: #ffffff;
+            max-width: 800px;
+            padding: 0 24px;
+            transform: translateY(40px);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+        }
 
-.search-bar input {
-    width: 100%;
-    padding: 12px 20px 12px 44px;
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.1);
-    background: rgba(255,255,255,0.07);
-    color: white;
-    font-size: 14px;
-    font-family: var(--font);
-    outline: none;
-    transition: border-color 0.18s, box-shadow 0.18s;
-}
+        .carousel-slide.active .carousel-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
 
-.search-bar input::placeholder { color: rgba(255,255,255,0.3); }
+        .carousel-tag {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #f3f4f6;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 16px;
+            border-radius: 40px;
+            backdrop-filter: blur(8px);
+        }
 
-.search-bar input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(79,110,247,0.2);
-}
+        .carousel-title {
+            font-family: var(--font-serif);
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #ffffff;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
 
-.search-bar i {
-    position: absolute;
-    left: 14px; top: 50%;
-    transform: translateY(-50%);
-    color: rgba(255,255,255,0.3);
-    font-size: 16px;
-}
+        .carousel-desc {
+            font-size: clamp(14px, 2vw, 18px);
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 36px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
 
-/* FLOATING IMAGE */
-.hero-image {
-    flex-shrink: 0;
-    width: 380px;
-}
+        .carousel-btn {
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 16px 36px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: all 0.3s var(--transition);
+            box-shadow: 0 8px 30px rgba(255,255,255,0.15);
+        }
 
-.floating-image {
-    animation: float 4s ease-in-out infinite;
-    filter: drop-shadow(0 24px 48px rgba(79,110,247,0.25));
-}
+        .carousel-btn:hover {
+            background: #000000;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
 
-.floating-image img {
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-    border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.08);
-}
+        /* Carousel controls */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 54px; height: 54px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-size: 20px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s var(--transition);
+        }
 
-@keyframes float {
-    0%   { transform: translateY(0px); }
-    50%  { transform: translateY(-16px); }
-    100% { transform: translateY(0px); }
-}
+        .carousel-arrow:hover {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
 
-@media (max-width: 768px) {
-    .hero-image { display: none; }
-    .hero h1 { font-size: 28px; }
-}
+        .carousel-arrow-prev { left: 32px; }
+        .carousel-arrow-next { right: 32px; }
 
-        /* SEARCH */
-        .search-bar {
+        .carousel-indicators {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .carousel-indicator {
+            width: 40px; height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-indicator.active {
+            background: #ffffff;
+            width: 60px;
+        }
+
+        /* ── CATEGORY PILLS BAR ──────────────────── */
+        .categories-bar-wrapper {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 70px;
+            z-index: 99;
+        }
+
+        .categories-bar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            padding: 18px 24px;
+            overflow-x: auto;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .categories-bar::-webkit-scrollbar { display: none; }
+
+        .category-pill {
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .category-pill:hover, .category-pill.active {
+            color: #000000;
+        }
+
+        .category-pill.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0; right: 0;
+            height: 2px;
+            background: #000000;
+        }
+
+        /* ── PRODUCTS SECTION ────────────────────── */
+        .section {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        .section-header-modern {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-tagline {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .section-title-modern {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        .section-separator {
+            width: 60px;
+            height: 3px;
+            background: #000000;
+            margin: 0 auto 20px;
+        }
+
+        .search-container {
             max-width: 500px;
-            margin: 32px auto 0;
+            margin: 0 auto;
             position: relative;
         }
 
-        .search-bar input {
+        .search-container input {
             width: 100%;
-            padding: 12px 20px 12px 44px;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.1);
-            background: rgba(255,255,255,0.07);
-            color: white;
-            font-size: 14px;
+            padding: 14px 20px 14px 48px;
+            border-radius: 40px;
+            border: 1.5px solid rgba(0,0,0,0.08);
+            background: #ffffff;
+            color: var(--text);
+            font-size: 13.5px;
             font-family: var(--font);
             outline: none;
-            transition: border-color 0.18s, box-shadow 0.18s;
+            transition: all 0.3s var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.01);
         }
 
-        .search-bar input::placeholder { color: rgba(255,255,255,0.3); }
-
-        .search-bar input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(79,110,247,0.2);
+        .search-container input:focus {
+            border-color: #000000;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
         }
 
-        .search-bar i {
+        .search-container i {
             position: absolute;
-            left: 14px; top: 50%;
+            left: 18px; top: 50%;
             transform: translateY(-50%);
-            color: rgba(255,255,255,0.3);
-            font-size: 16px;
-        }
-
-        /* PRODUCTS SECTION */
-        .section {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 48px 24px;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 24px;
-        }
-
-        .section-title {
-            font-size: 20px;
-            font-weight: 600;
-            letter-spacing: -0.4px;
-        }
-
-        .section-count {
-            font-size: 13px;
             color: var(--muted);
+            font-size: 16px;
         }
 
         /* GRID */
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
         }
 
         .product-card {
@@ -278,73 +456,151 @@
             border: 1px solid var(--border);
             border-radius: var(--radius);
             overflow: hidden;
-            transition: transform 0.18s, box-shadow 0.18s;
+            transition: all 0.4s var(--transition);
             cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .product-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: rgba(0,0,0,0.12);
+        }
+
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 125%; /* 4:5 elegant aspect ratio */
+            overflow: hidden;
+            background: #f3f4f6;
         }
 
         .product-image {
-            width: 100%;
-            height: 180px;
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             object-fit: cover;
-            display: block;
-            background: var(--bg);
+            transition: transform 0.6s var(--transition);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.06);
         }
 
         .product-image-placeholder {
-            width: 100%;
-            height: 180px;
-            background: #f4f5f8;
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             color: #d1d5db;
-            font-size: 36px;
+            font-size: 40px;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 14px; left: 14px;
+            background: #ffffff;
+            color: #000000;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            z-index: 5;
         }
 
         .product-body {
-            padding: 14px 16px;
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .product-category {
-            font-size: 11px;
-            font-weight: 500;
+            font-size: 10px;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: var(--accent);
-            margin-bottom: 4px;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-bottom: 6px;
         }
 
         .product-title {
-            font-size: 14px;
-            font-weight: 500;
+            font-size: 15px;
+            font-weight: 600;
             color: var(--text);
             margin-bottom: 8px;
+            line-height: 1.4;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        .product-footer {
+        .product-meta {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            margin-top: auto;
+            padding-top: 10px;
         }
 
         .product-price {
             font-size: 16px;
-            font-weight: 600;
-            color: var(--text);
+            font-weight: 700;
+            color: #000000;
         }
 
-        .product-code {
-            font-size: 11px;
-            color: var(--muted);
-            font-family: monospace;
+        .product-stock-tag {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 40px;
+            text-transform: uppercase;
+        }
+
+        .stock-in { background: #dcfce7; color: #15803d; }
+        .stock-low { background: #fef3c7; color: #b45309; }
+        .stock-out { background: #fee2e2; color: #b91c1c; }
+
+        .product-actions-btn {
+            padding: 16px 20px 20px;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            background: #000000;
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 11px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: var(--font);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-add-cart:hover {
+            background: #333333;
+        }
+
+        .btn-add-cart:disabled {
+            background: var(--muted);
+            cursor: not-allowed;
         }
 
         /* EMPTY STATE */
@@ -361,134 +617,413 @@
             color: #d1d5db;
         }
 
-        /* FOOTER */
+        /* ── FOOTER ──────────────────────────────── */
         footer {
-            background: #0f1117;
-            border-top: 1px solid rgba(255,255,255,0.07);
-            padding: 24px 40px;
-            text-align: center;
-            color: rgba(255,255,255,0.3);
+            background: #09090b;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 60px 40px 30px;
+            color: rgba(255,255,255,0.4);
             font-size: 13px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo-img {
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #fff;
+        }
+
+        .footer-logo-text {
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* ── RESPONSIVE STYLES ───────────────────── */
+        @media (max-width: 991px) {
+            nav { padding: 0 20px; }
+            .nav-menu { display: none; }
+            .carousel-container { height: 75vh; }
+            .carousel-arrow { width: 44px; height: 44px; font-size: 16px; }
+            .carousel-arrow-prev { left: 16px; }
+            .carousel-arrow-next { right: 16px; }
+        }
+
+        @media (max-width: 768px) {
+            .carousel-container { height: 60vh; min-height: 400px; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+            .categories-bar { gap: 20px; }
+            .footer-content { grid-template-columns: 1fr; gap: 30px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
 <body>
 
-{# NAVBAR #}
+<!-- ── ANNOUNCEMENT BAR ────────────────────── -->
+<div class="announcement-bar">
+    Livraison gratuite partout en Tunisie — TGARBI3A STREETWEAR
+</div>
+
+<!-- ── NAVBAR ──────────────────────────────── -->
 <nav>
     <a class="nav-logo" href="/">
-        <div class="nav-logo-icon"><i class="bi bi-bag-heart-fill"></i></div>
-        <span class="nav-logo-text">MyShop</span>
+        <img class="nav-logo-img" src="/uploads/images/logo.jpg" alt="TGARBI3A">
+        <span class="nav-logo-text">TGARBI3A</span>
     </a>
+
+    <div class="nav-menu">
+        <a class="nav-menu-link" href="/">Accueil</a>
+        <a class="nav-menu-link" href="#shop-now">Boutique</a>
+        <a class="nav-menu-link" href="#">Streetwear</a>
+        <a class="nav-menu-link" href="#">Collections</a>
+    </div>
+
     <div class="nav-actions">
+        <a href="{{ path('app_cart_index') }}" class="btn-dashboard" style="position:relative;">
+            <i class="bi bi-cart3" style="font-size: 15px;"></i> Panier
+            {% if app.session and app.session.get('cart') is not empty %}
+                {% set cart_count = 0 %}
+                {% for qty in app.session.get('cart') %}
+                    {% set cart_count = cart_count + qty %}
+                {% endfor %}
+                {% if cart_count > 0 %}
+                    <span style="position:absolute; top:-6px; right:-6px; background:var(--accent-red); color:white; border-radius:50%; width:18px; height:18px; font-size:10px; display:flex; align-items:center; justify-content:center; font-weight:700; border:2px solid #fff;">
+                        {{ cart_count }}
+                    </span>
+                {% endif %}
+            {% endif %}
+        </a>
         {% if app.user %}
-            <a href="{{ path('app_produit_index') }}" class="btn-dashboard">
-                <i class="bi bi-grid"></i> Dashboard
-            </a>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('app_produit_index') }}" class="btn-dashboard">
+                    <i class="bi bi-sliders"></i> Admin
+                </a>
+            {% endif %}
             <a href="{{ path('app_logout') }}" class="btn-login">
-                <i class="bi bi-box-arrow-right"></i> Logout
+                <i class="bi bi-box-arrow-right"></i> Déconnexion
             </a>
         {% else %}
+            <a href="{{ path('app_register') }}" class="btn-dashboard">
+                S'inscrire
+            </a>
             <a href="{{ path('app_login') }}" class="btn-login">
-                <i class="bi bi-box-arrow-in-right"></i> Admin Login
+                Connexion
             </a>
         {% endif %}
     </div>
 </nav>
 
-{# HERO #}
-<div class="hero">
-    <div class="hero-content">
-        <div class="hero-text">
-            <h1>Discover our <span>Products</span></h1>
-            <p>Browse our full catalogue of quality products at great prices.</p>
-            <div class="search-bar">
-                <i class="bi bi-search"></i>
-                <input type="text" id="searchInput" placeholder="Search products..." oninput="filterProducts()">
-            </div>
+<!-- ── PREMIUM CAROUSEL ────────────────────── -->
+<div class="carousel-container">
+    <!-- Slide 1 (New Capture 3) -->
+    <div class="carousel-slide active">
+        <img class="carousel-bg" src="/uploads/images/cap3.jpg" alt="TGARBI3A Streetwear Presentation">
+        <div class="carousel-overlay"></div>
+        <div class="carousel-content">
+            <span class="carousel-tag">First Drop</span>
+            <h1 class="carousel-title">LIMITED EDITION</h1>
+            <p class="carousel-desc">Premium Oversized Cotton Tees. Unisexe style. Conçu pour le confort ultime et l'audace urbaine.</p>
+            <a href="#shop-now" class="carousel-btn">
+                Découvrir la collection <i class="bi bi-arrow-right"></i>
+            </a>
         </div>
-        <div class="hero-image">
-            <div class="floating-image">
-                <img src="/uploads/images/logo.jpg" alt="Shop">
-            </div>
+    </div>
+
+    <!-- Slide 2 (New Capture 4) -->
+    <div class="carousel-slide">
+        <img class="carousel-bg" src="/uploads/images/cap4.jpg" alt="TGARBI3A T-Shirts Mockup">
+        <div class="carousel-overlay"></div>
+        <div class="carousel-content">
+            <span class="carousel-tag">Oversized Fit</span>
+            <h1 class="carousel-title">PREMIUM STREETWEAR</h1>
+            <p class="carousel-desc">100% Coton Premium de haute densité. Coupe surdimensionnée. Design épuré imprimé avec soin.</p>
+            <a href="#shop-now" class="carousel-btn">
+                Acheter maintenant <i class="bi bi-cart3"></i>
+            </a>
         </div>
+    </div>
+
+    <!-- Slide 3 (Leaning Front) -->
+    <div class="carousel-slide">
+        <img class="carousel-bg" src="/uploads/images/cap1.png" alt="TGARBI3A Streetwear Front">
+        <div class="carousel-overlay"></div>
+        <div class="carousel-content">
+            <span class="carousel-tag">Nouvelle Saison</span>
+            <h1 class="carousel-title">TGARBI3A STREETWEAR</h1>
+            <p class="carousel-desc">Découvrez notre t-shirt surdimensionné de qualité supérieure. Style minimaliste, coupe parfaite et finitions premium.</p>
+            <a href="#shop-now" class="carousel-btn">
+                Découvrir la collection <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Slide 4 (Leaning Back) -->
+    <div class="carousel-slide">
+        <img class="carousel-bg" src="/uploads/images/cap2.png" alt="TGARBI3A Streetwear Back">
+        <div class="carousel-overlay"></div>
+        <div class="carousel-content">
+            <span class="carousel-tag">Philosophy</span>
+            <h1 class="carousel-title">I TAKE THE RISK BECAUSE...</h1>
+            <p class="carousel-desc">Exprimez votre audace. Un design inspiré par la rue, conçu pour ceux qui n'ont pas peur de marquer leur différence.</p>
+            <a href="#shop-now" class="carousel-btn">
+                Acheter maintenant <i class="bi bi-cart3"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button class="carousel-arrow carousel-arrow-prev" onclick="prevSlide()"><i class="bi bi-chevron-left"></i></button>
+    <button class="carousel-arrow carousel-arrow-next" onclick="nextSlide()"><i class="bi bi-chevron-right"></i></button>
+
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+        <div class="carousel-indicator active" onclick="goToSlide(0)"></div>
+        <div class="carousel-indicator" onclick="goToSlide(1)"></div>
+        <div class="carousel-indicator" onclick="goToSlide(2)"></div>
+        <div class="carousel-indicator" onclick="goToSlide(3)"></div>
     </div>
 </div>
 
-{# PRODUCTS #}
-<div class="section">
-    <div class="section-header">
-        <h2 class="section-title">All Products</h2>
-        <span class="section-count" id="productCount">{{ produits|length }} items</span>
+<!-- ── FLASH TOASTS ────────────────────────── -->
+{% for type, messages in app.flashes(['success','error','warning','info']) %}
+    {% for message in messages %}
+        <div class="flash-container" style="max-width: 1200px; margin: 30px auto 0; padding: 0 24px;">
+            <div class="flash-toast {{ type }}" style="background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 20px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); {% if type == 'success' %}border-left: 4px solid #16a34a;{% elseif type == 'error' %}border-left: 4px solid #dc2626;{% else %}border-left: 4px solid var(--accent);{% endif %}">
+                <i class="bi bi-{% if type == 'success' %}check-circle-fill text-success{% else %}exclamation-circle-fill text-danger{% endif %}" style="font-size:18px;"></i>
+                <span style="font-size:13.5px; font-weight:600;">{{ message }}</span>
+            </div>
+        </div>
+    {% endfor %}
+{% endfor %}
+
+<!-- ── SHOP PRODUCTS ───────────────────────── -->
+<div class="section" id="shop-now">
+    <div class="section-header-modern">
+        <span class="section-tagline">Shop Collection</span>
+        <h2 class="section-title-modern">Tous nos articles</h2>
+        <div class="section-separator"></div>
+        
+        <div class="search-container">
+            <i class="bi bi-search"></i>
+            <input type="text" id="searchInput" placeholder="Rechercher un vêtement, t-shirt, pantalon..." oninput="filterProducts()">
+        </div>
     </div>
 
     {% if produits is empty %}
         <div class="empty-state">
-            <i class="bi bi-box-seam"></i>
-            <p style="font-size:16px; font-weight:500; margin-bottom:6px;">No products yet</p>
-            <p style="font-size:14px;">Check back soon!</p>
+            <i class="bi bi-bag-x" style="font-size: 40px; color: #a1a1aa; margin-bottom: 12px; display: block;"></i>
+            <p style="font-size:16px; font-weight:600; margin-bottom:4px;">Aucun article disponible</p>
+            <p style="font-size:13px; color:var(--muted);">Revenez très bientôt pour notre prochain drop !</p>
         </div>
     {% else %}
         <div class="products-grid" id="productsGrid">
-    {% for produit in produits %}
-        <a href="{{ path('app_shop_show', {'id': produit.id}) }}"
-           style="text-decoration:none; color:inherit;"
-           class="product-card" data-title="{{ produit.title|lower }}">
+            {% for produit in produits %}
+                <div class="product-card" data-title="{{ produit.title|lower }}">
+                    <div>
+                        <a href="{{ path('app_shop_show', {'id': produit.id}) }}" style="text-decoration:none; color:inherit; display:block;">
+                            <div class="product-image-container">
+                                {% if produit.image %}
+                                    <img class="product-image" src="/uploads/images/{{ produit.image }}" alt="{{ produit.title }}">
+                                {% else %}
+                                    <div class="product-image-placeholder">
+                                        <i class="bi bi-image"></i>
+                                    </div>
+                                {% endif %}
+                                <span class="product-tag">Best Seller</span>
+                            </div>
 
-            {% if produit.image %}
-                <img class="product-image"
-                     src="/uploads/images/{{ produit.image }}"
-                     alt="{{ produit.title }}">
-            {% else %}
-                <div class="product-image-placeholder">
-                    <i class="bi bi-image"></i>
+                            <div class="product-body">
+                                {% if produit.category is defined and produit.category %}
+                                    <p class="product-category">{{ produit.category }}</p>
+                                {% else %}
+                                    <p class="product-category">Streetwear</p>
+                                {% endif %}
+                                <h3 class="product-title">{{ produit.title }}</h3>
+                                
+                                <div class="product-meta">
+                                    <span class="product-price">{{ produit.price }} €</span>
+                                    {% if produit.stock == 0 %}
+                                        <span class="product-stock-tag stock-out">Épuisé</span>
+                                    {% elseif produit.stock <= 5 %}
+                                        <span class="product-stock-tag stock-low">Reste {{ produit.stock }}</span>
+                                    {% else %}
+                                        <span class="product-stock-tag stock-in">En stock</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="product-actions-btn">
+                        {% if produit.stock > 0 %}
+                            <form action="{{ path('app_cart_add', {'id': produit.id}) }}" method="POST">
+                                <button type="submit" class="btn-add-cart">
+                                    <i class="bi bi-bag-plus"></i> Ajouter au panier
+                                </button>
+                            </form>
+                        {% else %}
+                            <button class="btn-add-cart" disabled style="background:#e4e4e7; color:#a1a1aa; cursor:not-allowed;">
+                                Rupture de stock
+                            </button>
+                        {% endif %}
+                    </div>
                 </div>
-            {% endif %}
-
-            <div class="product-body">
-                {% if produit.category is defined and produit.category %}
-                    <p class="product-category">{{ produit.category }}</p>
-                {% endif %}
-                <p class="product-title">{{ produit.title }}</p>
-                <div class="product-footer">
-                    <span class="product-price">{{ produit.price }} €</span>
-                    <span class="product-code">{{ produit.productcode }}</span>
-                </div>
-                <div style="margin-top:8px;">
-                    {% if produit.stock == 0 %}
-                        <span style="font-size:11px; background:#fee2e2; color:#b91c1c; padding:3px 8px; border-radius:20px; font-weight:500;">Out of stock</span>
-                    {% elseif produit.stock <= 5 %}
-                        <span style="font-size:11px; background:#fef3c7; color:#b45309; padding:3px 8px; border-radius:20px; font-weight:500;">Only {{ produit.stock }} left</span>
-                    {% else %}
-                        <span style="font-size:11px; background:#dcfce7; color:#15803d; padding:3px 8px; border-radius:20px; font-weight:500;">In stock</span>
-                    {% endif %}
-                </div>
-            </div>
-
-        </a>
-    {% endfor %}
-</div>
-
+            {% endfor %}
+        </div>
     {% endif %}
 </div>
 
+<!-- ── FOOTER ──────────────────────────────── -->
 <footer>
-    © 2026 MyShop — All rights reserved
+    <div class="footer-content">
+        <div class="footer-column">
+            <h3>À propos de TGARBI3A</h3>
+            <p style="line-height: 1.6; color: rgba(255,255,255,0.4); font-size: 13.5px; margin-top: 10px;">
+                TGARBI3A est une marque de streetwear tunisienne haut de gamme. Nous créons des pièces uniques, alliant confort moderne et esthétique audacieuse pour ceux qui aiment prendre des risques.
+            </p>
+        </div>
+        <div class="footer-column">
+            <h3>Support & Contact</h3>
+            <ul>
+                <li><a href="#">FAQ & Aide</a></li>
+                <li><a href="#">Conditions de retour</a></li>
+                <li><a href="#">Suivi de commande</a></li>
+                <li><a href="#">Contactez-nous</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Newsletter</h3>
+            <p style="margin-bottom: 12px; color: rgba(255,255,255,0.4);">Inscrivez-vous pour être informé des nouveaux drops et collections.</p>
+            <div style="display:flex; gap:8px;">
+                <input type="email" placeholder="Votre email" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:10px 14px; font-size:13px; color:#fff; flex-grow:1; outline:none;">
+                <button style="background:#fff; color:#000; border:none; border-radius:6px; padding:0 16px; font-size:12px; font-weight:700; text-transform:uppercase; cursor:pointer;">OK</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-logo">
+            <img class="footer-logo-img" src="/uploads/images/logo.jpg" alt="TGARBI3A">
+            <span class="footer-logo-text">TGARBI3A</span>
+        </div>
+        <div>
+            © 2026 TGARBI3A Streetwear — Tous droits réservés.
+        </div>
+    </div>
 </footer>
 
 <script>
+    // CAROUSEL LOGIC
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const indicators = document.querySelectorAll('.carousel-indicator');
+    let autoSlideInterval = setInterval(nextSlide, 6000);
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        indicators.forEach(ind => ind.classList.remove('active'));
+        
+        currentSlideIndex = (index + slides.length) % slides.length;
+        
+        slides[currentSlideIndex].classList.add('active');
+        indicators[currentSlideIndex].classList.add('active');
+    }
+
+    function nextSlide() {
+        showSlide(currentSlideIndex + 1);
+        resetAutoSlide();
+    }
+
+    function prevSlide() {
+        showSlide(currentSlideIndex - 1);
+        resetAutoSlide();
+    }
+
+    function goToSlide(index) {
+        showSlide(index);
+        resetAutoSlide();
+    }
+
+    function resetAutoSlide() {
+        clearInterval(autoSlideInterval);
+        autoSlideInterval = setInterval(nextSlide, 6000);
+    }
+
+    // PRODUCT SEARCH FILTER
     function filterProducts() {
         const query = document.getElementById('searchInput').value.toLowerCase();
         const cards = document.querySelectorAll('.product-card');
-        let visible = 0;
         cards.forEach(card => {
             const title = card.dataset.title;
-            const show = title.includes(query);
-            card.style.display = show ? 'block' : 'none';
-            if (show) visible++;
+            if (title.includes(query)) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
         });
-        document.getElementById('productCount').textContent = visible + ' items';
     }
+
+    // Dismiss flashes after 4s
+    document.querySelectorAll('.flash-toast').forEach(function(el) {
+        setTimeout(function() {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity 0.3s ease';
+            setTimeout(function(){ el.remove(); }, 300);
+        }, 4000);
+    });
 </script>
 
 </body>

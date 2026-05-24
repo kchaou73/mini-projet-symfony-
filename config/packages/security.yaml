@@ -25,7 +25,9 @@ security:
 
     access_control:
         - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/register, roles: PUBLIC_ACCESS }
         - { path: ^/create-admin, roles: PUBLIC_ACCESS }
+        - { path: ^/admin/commandes, roles: ROLE_ADMIN }
         - { path: ^/produit, roles: ROLE_ADMIN }
         - { path: ^/category, roles: ROLE_ADMIN }
         - { path: ^/, roles: PUBLIC_ACCESS }

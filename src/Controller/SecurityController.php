@@ -35,6 +35,7 @@ class SecurityController extends AbstractController
     {
         $user = new User();
         $user->setEmail('admin@myshop.com');
+        $user->setFullName('Administrateur MyShop');
         $user->setPassword($hasher->hashPassword($user, 'password123'));
         $user->setRoles(['ROLE_ADMIN']);
         $em->persist($user);
